@@ -1,0 +1,65 @@
+# Dialpad Migration Configuration
+
+# API Configuration
+api:
+  base_url: "https://api.dialpad.com"
+  version: "v1"
+  timeout: 30
+  max_retries: 3
+  
+# Authentication
+auth:
+  api_key: "${DIALPAD_API_KEY}"
+  api_secret: "${DIALPAD_API_SECRET}"
+  account_id: "${DIALPAD_ACCOUNT_ID}"
+
+# Rate Limiting
+rate_limiting:
+  requests_per_minute: 100
+  burst_limit: 10
+  retry_after: 60
+
+# Data Processing
+data:
+  batch_size: 100
+  max_concurrent_requests: 5
+  chunk_size: 1000
+  
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "data/logs/dialpad_migration.log"
+  console: true
+  
+# Directories
+directories:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  logs: "data/logs"
+  exports: "data/exports"
+  
+# Migration Settings
+migration:
+  dry_run: true
+  validate_data: true
+  backup_before_migration: true
+  max_errors: 100
+  
+# API Endpoints to Test
+endpoints:
+  - name: "users"
+    path: "/users"
+    description: "Get all users"
+  - name: "calls"
+    path: "/calls"
+    description: "Get call history"
+  - name: "conferences"
+    path: "/conferences"
+    description: "Get conference data"
+  - name: "recordings"
+    path: "/recordings"
+    description: "Get call recordings"
+  - name: "analytics"
+    path: "/analytics"
+    description: "Get analytics data"
